@@ -1,3 +1,5 @@
+Loom Video Link: https://www.loom.com/share/b99e590592e042f2a968d303ce49b65b
+
 # Wellspring Wellness CMS
 
 Wellspring is a multi-tenant content management system (CMS) tailored for wellness creators. It allows creators to manage program curriculums, organize sessions, perform idempotent bulk CSV session uploads with row-level error reporting, stage binary uploads, and track admin action histories.
