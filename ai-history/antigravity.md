@@ -538,3 +538,31 @@ I investigated the nested `.gitignore` file in the `frontend/` directory and fou
 
 I added an explicit exemption rule (`!.env.example`) directly to [frontend/.gitignore](file:///c:/Users/acer/Desktop/Aryan/BreakThrough/frontend/.gitignore) to override the wildcard. Now, both the root and frontend `.env.example` files are properly tracked and ready to be committed to Git, while sensitive local `.env` files remain securely ignored.
 
+---
+
+### User Message 29
+check in the presigned url functionality properly. i think the presigned url are not signed and there is no url expiration time as well. please check these and give me an update before doing anything,
+
+### Agent Response 29
+I have analyzed the current mock pre-signed URL implementation and confirmed that it was unsigned and lacked an expiration check. I proposed a secure HMAC-SHA256 signature and 15-minute expiration verification scheme utilizing the existing server `JWT_SECRET` key, which remains fully compatible with the existing frontend upload flow.
+
+---
+
+### User Message 30
+ok proceed.
+
+### Agent Response 30
+I have successfully implemented and tested secure presigned S3 URLs on the backend:
+1. Created an HMAC-SHA256 signature generator helper using `JWT_SECRET` in `upload.controller.ts`.
+2. Updated `getPresignedUrl` to sign the `fileKey` using a 15-minute expiration timestamp and tenant ID, returning a secure `uploadUrl` with signature query parameters.
+3. Updated the mock S3 receiver (`handleLocalUpload`) to validate parameters, check for expiration, and verify the signature hash, returning a `403 Forbidden` status if invalid or expired.
+4. Added a comprehensive Jest test suite (`tests/upload.test.ts`) that asserts signature correctness, parameters missing checks, invalid signature blocking, and expiration enforcement. All 15 integration tests are passing successfully.
+
+---
+
+### User Message 31
+write about the testing of the application in docs.
+
+### Agent Response 31
+I have created a comprehensive testing documentation file at [docs/testing.md](file:///c:/Users/acer/Desktop/Aryan/BreakThrough/docs/testing.md). It outlines the integration testing setup, test isolation mechanisms, database truncation rules, detailed test suite scopes (`auth.test.ts`, `isolation.test.ts`, `import.test.ts`, and `upload.test.ts`), execution commands (`npm run test`), and manual testing utilities with pre-configured templates.
+
