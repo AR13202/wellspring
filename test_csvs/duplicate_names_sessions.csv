@@ -1,0 +1,5 @@
+title,duration,instructor_name,tags,media_url,description
+Morning Yoga Flow,900,Alex Rivera,"yoga,morning",https://example.com/v1.mp4,First occurrence of duplicate CSV title
+Morning Yoga Flow,1200,Alex Rivera,"yoga,morning",https://example.com/v2.mp4,Second occurrence of duplicate CSV title
+Session 1: Intro to 30-Day,600,Alex Rivera,intro,https://example.com/v3.mp4,Clashes with an existing session title in the seeded database
+Unique Session Title,800,Sarah Chen,mindful,,This session title is unique and should pass if other rows are valid

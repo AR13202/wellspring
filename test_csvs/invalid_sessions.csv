@@ -1,0 +1,6 @@
+title,duration,instructor_name,tags,media_url
+,600,Alex Rivera,sleep,https://wellspring-media.s3.amazonaws.com/sessions/test1.mp3
+Invalid Duration Session,-120,Sarah Chen,breathwork,
+Invalid URL Session,600,Alex Rivera,meditation,not-a-valid-url
+Missing Instructor,500,,mindfulness,https://wellspring-media.s3.amazonaws.com/sessions/test2.mp3
+Title Too Long Session Which Exceeds 255 Characters and Should Fail Validation Because the Title is Extremely Long and Verbose to Ensure the Backend Correctly Catches Titles Exceeding the Character Limit Configured in Database Columns and Validation Checks,600,Sarah Chen,,
